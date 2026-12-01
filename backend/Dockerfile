@@ -9,7 +9,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
 
 # ---- run ----
-FROM alpine:3.22
+FROM alpine:3.24
 RUN apk add --no-cache ca-certificates && adduser -D -H app
 USER app
 COPY --from=build /out/server /server
